@@ -95,7 +95,7 @@ Order matters: stop the credential first, then close the exposure.
 
 2. If the attacker may have minted temporary credentials with that key (`GetSessionToken`,
    `AssumeRole`), attach an inline deny on the user and on any assumed roles for tokens issued before now,
-   using the `aws:TokenIssueTime` condition key.
+   using a time-based IAM global condition key (see [AWS global condition context keys](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html)).
 3. Confirm the Lambda restored Block Public Access (step 1.4 again). If it did not run, restore it by hand:
 
    ```bash
